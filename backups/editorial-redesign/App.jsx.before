@@ -1,0 +1,473 @@
+import { useState } from 'react'
+import './App.css'
+import capImage from './assets/products/cap.jpeg'
+import jacketImage from './assets/products/jacket.jpeg'
+import sleeveImage from './assets/products/sleevee.jpeg'
+import secondSleeveImage from './assets/products/sleevee.2.jpeg'
+import jerseyImage from './assets/products/jersey.jpeg'
+import tshirtImage from './assets/products/tshirt.jpeg'
+
+
+const WHATSAPP_NUMBER = '2347010106630'
+
+const products = [
+  {
+    id: 1,
+    name: 'FEARLESS 23 T-shirt',
+    category: 'T-Shirts',
+    price: 14200,
+    image: sleeveImage,
+    colour: 'Black',
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Graphic streetwear T-shirt.',
+  },
+  {
+    id: 2,
+    name: 'Ladies Crop Top',
+    category: 'Ladies Wear',
+    price: 12000,
+    image: secondSleeveImage,
+    colour: 'Cream and Black',
+    sizes: [],
+    description: 'Stylish ladies crop top.',
+  },
+  {
+    id: 3,
+    name: 'ZIGGY Jacket',
+    category: 'Jackets',
+    price: 23000,
+    image: jacketImage,
+    colour: 'Check available colours',
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Streetwear jacket.',
+  },
+  {
+    id: 4,
+    name: 'ZIGGY Jersey',
+    category: 'Jersey',
+    price: 23000,
+    image: jerseyImage,
+    colour: 'Check available colours',
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Streetwear jacket.',
+  },
+  {
+   id: 5,
+   name: 'ZIGGY T-shirt',
+   category: 'T-Shirts',
+   price: 23000,
+   image: tshirtImage,
+   colour: 'Check available colours',
+   sizes: ['S', 'M', 'L', 'XL'],
+   description: 'Streetwear tshirt.',
+  },
+  {
+    id: 6,
+    name: 'ZIGGY Cap',
+    category: 'Caps',
+    price: 5000,
+    image: capImage,
+    colour: 'Check available colours',
+    sizes: [],
+    description: 'Streetwear cap.',
+  },
+]
+
+function formatPrice(price) {
+  return `₦${price.toLocaleString('en-NG')}`
+}
+
+function App() {
+  const [selectedSizes, setSelectedSizes] = useState({})
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const categories = [
+    'All',
+    'T-Shirts',
+    'Jackets',
+    'Hoodies',
+    'Trousers',
+    'Cargos',
+    'Caps',
+    'Ladies Wear',
+    'Jersey',
+  ]
+
+  const filteredProducts =
+    selectedCategory === 'All'
+      ? products
+      : products.filter(
+          (product) => product.category === selectedCategory
+        )
+
+  function orderOnWhatsApp(product) {
+    const size = selectedSizes[product.id] || ''
+
+    const message = [
+      'Hello ZIGGY CLOSET!',
+      `I want to order: ${product.name}`,
+      `Price: ${formatPrice(product.price)}`,
+      `Colour: ${product.colour}`,
+      size ? `Size: ${size}` : 'Size: No specific size',
+    ].join('\n')
+
+    const whatsappUrl =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <div className="site-container">
+
+      <header className="site-header">
+        <a href="#home" className="brand-logo">
+          ZIGGY <span>HUB.</span>
+        </a>
+
+        <nav className="main-nav">
+          <a href="#home">Home</a>
+          <a href="#closet">Closet</a>
+          <a href="#academy">Academy</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          className="header-contact"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Contact Us
+        </a>
+      </header>
+
+      <main id="home">
+
+        <section className="hero-section">
+          <span className="hero-label">WELCOME TO ZIGGY HUB</span>
+
+          <h1>
+            FASHION.
+            <br />
+            CREATIVITY.
+            <br />
+            CRAFTSMANSHIP.
+          </h1>
+
+          <p>
+            Discover streetwear, order custom-made garments
+            and learn the art of sewing. Welcome to ZIGGY HUB.
+          </p>
+
+          <a href="#closet" className="primary-button">
+            SHOP OUR COLLECTION
+          </a>
+        </section>
+
+        <section className="divisions-section" id="closet">
+
+          <span className="hero-label">ZIGGY CLOSET</span>
+
+          <h2 className="section-heading">
+            OUR COLLECTION
+          </h2>
+
+          <p className="section-description">
+            Discover our streetwear pieces. Choose your favourite
+            design and order directly through WhatsApp.
+          </p>
+
+          <div className="category-filters">
+           {categories.map((category) => (
+             <button
+               key={category}
+               className={
+                 selectedCategory === category
+                   ? 'category-button active'
+                   : 'category-button'
+      }
+      onClick={() => setSelectedCategory(category)}
+    >
+
+      {category}
+    </button>
+  ))}
+</div>
+          <div className="products-grid">
+
+            {filteredProducts.map((product) => (
+              <article className="product-card" key={product.id}>
+
+                <div className="product-image-wrapper">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="product-image"
+                  />
+                </div>
+
+                <div className="product-details">
+
+                  <span className="product-category">
+                    {product.category}
+                  </span>
+
+                  <h3>{product.name}</h3>
+
+                  <p className="product-description">
+                    {product.description}
+                  </p>
+
+                  <p className="product-price">
+                    {formatPrice(product.price)}
+                  </p>
+
+                  <p className="product-colour">
+                    Colour: {product.colour}
+                  </p>
+
+                  {product.sizes.length > 0 && (
+                    <div className="product-size">
+                      <label htmlFor={`size-${product.id}`}>
+                        Select size:
+                      </label>
+
+                      <select
+                        id={`size-${product.id}`}
+                        value={selectedSizes[product.id] || ''}
+                        onChange={(event) =>
+                          setSelectedSizes({
+                            ...selectedSizes,
+                            [product.id]: event.target.value,
+                          })
+                        }
+                      >
+                        <option value="">Choose a size</option>
+
+                        {product.sizes.map((size) => (
+                          <option key={size} value={size}>
+                            {size}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  <button
+                    className="product-order-button"
+                    onClick={() => orderOnWhatsApp(product)}
+                    disabled={
+                      product.sizes.length > 0 &&
+                      !selectedSizes[product.id]
+                    }
+                  >
+                    ORDER ON WHATSAPP
+                  </button>
+
+                </div>
+              </article>
+            ))}
+
+          </div>
+        </section>
+
+                <section className="custom-order-section">
+          <span className="hero-label">YOUR DESIGN. OUR CRAFT.</span>
+
+          <h2 className="section-heading">
+            HAVE A DESIGN IN MIND?
+          </h2>
+
+          <p className="section-description">
+            Have a clothing design or inspiration you want us to bring
+            to life? We offer custom garment sewing tailored to your idea.
+            Share your vision with us and let's create something special.
+          </p>
+
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              'Hello ZIGGY CLOSET! I am interested in placing a custom clothing order. I would like to discuss my design.'
+            )}`}
+            className="primary-button"
+            target="_blank"
+            rel="noreferrer"
+          >
+            REQUEST A CUSTOM ORDER
+          </a>
+        </section>
+         
+         
+         <section className="academy-section" id="academy">
+         <span className="hero-label">ZIGGY ACADEMY</span>
+
+          <h2 className="section-heading">
+              LEARN THE CRAFT. CREATE YOUR FUTURE.
+          </h2>
+
+          <p className="section-description">
+             Learn practical streetwear sewing and garment production
+             through hands-on training at ZIGGY ACADEMY.
+          </p>
+
+  <div className="academy-courses">
+
+    <article className="academy-course">
+      <span className="course-duration">12 WEEKS</span>
+      <h3>3-MONTH PROGRAMME</h3>
+      <p>Build your sewing foundation and learn to produce four streetwear essentials.</p>
+
+      <h4>WHAT YOU WILL LEARN</h4>
+      <ul>
+        <li>T-shirt construction</li>
+        <li>Hoodie construction</li>
+        <li>Cap construction</li>
+        <li>Trouser construction</li>
+      </ul>
+
+      <a
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          'Hello ZIGGY ACADEMY! I am interested in the 3-month streetwear sewing programme. Please share the training details.'
+        )}`}
+        className="primary-button"
+        target="_blank"
+        rel="noreferrer"
+      >
+        ENQUIRE ON WHATSAPP
+      </a>
+    </article>
+
+    <article className="academy-course featured-course">
+      <span className="course-duration">24 WEEKS</span>
+      <h3>6-MONTH PROGRAMME</h3>
+      <p>Develop wider garment-making skills and learn to produce a complete streetwear collection.</p>
+
+      <h4>WHAT YOU WILL LEARN</h4>
+      <ul>
+        <li>T-shirt construction</li>
+        <li>Cap construction</li>
+        <li>Hoodie construction</li>
+        <li>Trouser construction</li>
+        <li>Jacket construction</li>
+        <li>Jersey construction</li>
+      </ul>
+
+      <a
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          'Hello ZIGGY ACADEMY! I am interested in the 6-month streetwear sewing programme. Please share the training details.'
+        )}`}
+        className="primary-button"
+        target="_blank"
+        rel="noreferrer"
+      >
+        ENQUIRE ON WHATSAPP
+      </a>
+    </article>
+
+  </div>
+
+  <div className="academy-location">
+    <h3>PHYSICAL TRAINING</h3>
+    <p>Atan, Ogun State, Nigeria</p>
+  </div>
+</section>
+
+     <section className="newsletter-section" id="newsletter">
+  <span className="hero-label">YOUR FREE GIFT FROM ZIGGY HUB</span>
+
+  <h2 className="section-heading">
+    LEARN TO SEW. START CREATING.
+  </h2>
+
+  <p className="section-description">
+    Want to learn the basics of sewing? Join the ZIGGY HUB community
+    and get our free Beginner's Sewing Guide delivered straight to your inbox.
+  </p>
+
+  <div className="guide-benefits">
+    <p><strong>YOUR FREE GUIDE COVERS:</strong></p>
+    <ul>
+      <li>Essential sewing tools</li>
+      <li>Different types of fabric</li>
+      <li>How to take body measurements</li>
+      <li>The basics of making a T-shirt</li>
+    </ul>
+  </div>
+
+  <div className="newsletter-form">
+    <iframe
+      title="ZIGGY HUB Newsletter Subscription"
+      width="340"
+      height="200"
+      src="https://db9cda45.sibforms.com/v2/serve/MUIFAI_VVctHe2LHdVhdNSB6WkyaSvF36aHyJYqeIZFDIGeLIk0dxnQfNCFgJhIua8tX1X6hujad2Px1j5sA6UFL7KdNy3C4Rf6q_BjmUp6lfIODm-XJio90lW-wOjilSCDYg8NSXTeTjXJd3hH2qF6KEr_4lSJkLJtyA77gLkaBzKGb6Kvmsn-85Ez3ARCAgWdXquer5nf4oDV3Xg=="
+      frameBorder="0"
+      scrolling="auto"
+      style={{ display: 'block', margin: '0 auto', maxWidth: '100%', border: 0 }}
+    />
+  </div>
+
+  <p className="newsletter-note">
+    No payment required. Just useful sewing knowledge from ZIGGY HUB.
+  </p>
+
+  <a
+    href="https://whatsapp.com/channel/0029vbcqy644yltrzlaozy07"
+    className="primary-button"
+    target="_blank"
+    rel="noreferrer"
+  >
+    JOIN OUR WHATSAPP CHANNEL
+  </a>
+</section>
+
+<footer className="site-footer" id="contact">
+
+        <div className="footer-brand">ZIGGY HUB.</div>
+
+        <p>Fashion. Creativity. Craftsmanship.</p>
+
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          className="primary-button"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CHAT WITH US ON WHATSAPP
+        </a>
+
+        <h3>CONNECT WITH US</h3>
+
+        <p>
+          ZIGGY HUB:{' '}
+          <a href="https://x.com/ziggyhub" target="_blank" rel="noreferrer">
+            X (Twitter)
+          </a>
+        </p>
+
+        <p>
+          ZIGGY CLOSET:{' '}
+          <a href="https://instagram.com/ziggycloset" target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+        </p>
+
+        <p>
+          ZIGGY ACADEMY:{' '}
+          <a href="https://instagram.com/ziggyacademy" target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+          {' | '}
+          <a href="https://tiktok.com/@ziggyacademy" target="_blank" rel="noreferrer">
+            TikTok
+          </a>
+        </p>
+
+        <p>© {new Date().getFullYear()} ZIGGY HUB. All rights reserved.</p>
+      </footer>
+
+       </main>
+    </div>
+  )
+}
+
+export default App
