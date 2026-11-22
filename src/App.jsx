@@ -36,7 +36,7 @@ import tshirtjoggerTwoPieceSetsImage from './assets/products/tshirtjogger.png'
 
 // Shared ZIGGY HUB WhatsApp contact number.
 // International format: country code + phone number without the leading zero.
-const WHATSAPP_NUMBER = '23470106630'
+const WHATSAPP_NUMBER = '2347010106610'
 
 const WHATSAPP_CHANNEL =
   'https://whatsapp.com/channel/0029vbcqy644yltrzlaozy07'
@@ -881,7 +881,7 @@ function App() {
         <p>
           ZIGGY CLOSET:{' '}
           <a
-            href="https://instagram.com/ziggycloset"
+            href="https://instagram.com/ziggyclosett"
             target="_blank"
             rel="noreferrer"
           >
