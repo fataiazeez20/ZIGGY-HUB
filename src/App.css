@@ -4,13 +4,13 @@
 ========================================= */
 
 :root {
-  --color-background: #F8F7F4;
-  --color-text: #171717;
-  --color-accent: #C45A32;
-  --color-muted: #6B6862;
-  --color-surface: #EDEAE4;
+  --color-background: #F7F3EC;
+  --color-text: #292622;
+  --color-accent: #8C735B;
+  --color-muted: #716B63;
+  --color-surface: #E8DED0;
   --color-white: #FFFFFF;
-  --color-border: #DEDAD2;
+  --color-border: #DED4C7;
 }
 
 /* GLOBAL */
@@ -145,7 +145,7 @@ p {
       rgba(0, 0, 0, 0.65),
       rgba(0, 0, 0, 0.15)
     ),
-    url("/images/ziggy-hub-background.png");
+    url("/src/assets/hero-fashion.png");
 
   background-size: cover;
   background-position: center;
@@ -166,7 +166,7 @@ p {
 }
 
 .hero-section .hero-label {
-  color: #d4af65;
+  color: #B6A18A;
 }
 
 /* BUTTONS */
@@ -377,7 +377,7 @@ p {
 }
 
 .custom-order-section .hero-label {
-  color: #E8A184;
+  color: #B6A18A;
 }
 
 .custom-order-section .section-heading {
@@ -387,7 +387,7 @@ p {
 .custom-order-section .section-description {
   max-width: 600px;
   margin: 0 auto 35px;
-  color: #D5D1CA;
+  color: #E8DED0;
   line-height: 1.9;
 }
 
@@ -629,7 +629,7 @@ p {
 }
 
 .site-footer a:hover {
-  color: #E8A184;
+  color: #B6A18A;
 }
 
 .footer-brand {
@@ -901,28 +901,28 @@ select:focus-visible {
   width: 100%;
   height: 54px;
   padding: 0 18px;
-  border: 1px solid #DEDAD2;
+  border: 1px solid #DED4C7;
   border-radius: 0;
   background: #FFFFFF;
-  color: #171717;
+  color: #292622;
   font-size: 15px;
   outline: none;
 }
 
 .ziggy-brevo-form input[type="email"]:focus {
-  border-color: #C45A32;
+  border-color: #8C735B;
 }
 
 .ziggy-brevo-form input[type="email"]::placeholder {
-  color: #77736D;
+  color: #716B63;
 }
 
 .ziggy-brevo-form button {
   width: 100%;
   min-height: 54px;
-  border: 1px solid #171717;
+  border: 1px solid #292622;
   border-radius: 0;
-  background: #171717;
+  background: #292622;
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
@@ -932,8 +932,8 @@ select:focus-visible {
 }
 
 .ziggy-brevo-form button:hover {
-  background: #C45A32;
-  border-color: #C45A32;
+  background: #8C735B;
+  border-color: #8C735B;
 }
 
 /* Hide Brevo's anti-spam field */
@@ -1204,7 +1204,7 @@ select:focus-visible {
         rgba(0, 0, 0, 0.72) 60%,
         rgba(0, 0, 0, 0.35) 100%
       ),
-      url("/images/ziggy-hub-background.png");
+      url("/src/assets/hero-fashion.png");
 
     background-size: cover, auto 100%;
     background-position: center, right center;
