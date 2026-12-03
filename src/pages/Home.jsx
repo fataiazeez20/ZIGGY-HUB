@@ -1,26 +1,60 @@
+
 import "../App.css"
 import { Link } from 'react-router-dom'
-
-
-
-
+import { useState } from 'react'
+import jacketTrouser from "../assets/products/jackettrouser2.jpeg"
+import casualShorts from "../assets/products/casualshort.jpg"
+import tankTop from "../assets/products/tanktop.jpg"
+import pinkSpeed from "../assets/products/speedpink.png"
+import greenJersey from "../assets/products/green-jersey.png"
+import ziggyCap from "../assets/products/cap.jpeg"
 
 // Shared ZIGGY HUB WhatsApp contact number.
 // International format: country code + phone number without the leading zero.
 const WHATSAPP_NUMBER = '2347010106610'
 
 const WHATSAPP_CHANNEL =
-  'https://whatsapp.com/channel/0029vbcqy644yltrzlaozy07'
-
-
-
-
+  'https://whatsapp.com/channel/0029VbCqy644yltRZlaozY07'
 
 function whatsappLink(message = 'Hello ZIGGY HUB! I would like to make an enquiry.') {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
 function Home() {
+  const [email, setEmail] = useState('')
+  const [newsletterMessage, setNewsletterMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleNewsletterSubmit(event) {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setNewsletterMessage('')
+
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Signup failed. Please try again.')
+      }
+
+      setNewsletterMessage(data.message)
+      setEmail('')
+    } catch (error) {
+      setNewsletterMessage(
+        error.message || 'Something went wrong. Please try again.'
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <div className="site-container">
@@ -55,7 +89,7 @@ function Home() {
 
         {/* HERO SECTION */}
 
-        <section className="hero-section">
+        <section className="home-hero">
 
           <span className="hero-label">
             WELCOME TO ZIGGY HUB
@@ -63,7 +97,7 @@ function Home() {
 
           <h1>
             STYLE.
-          <br />
+            <br />
             WITH PURPOSE.
           </h1>
 
@@ -74,201 +108,83 @@ function Home() {
           </p>
 
           <Link to="/closet" className="primary-button">
-            EXPLORE THE COLLECTION
+            EXPLORE THE CLOSET
           </Link>
 
         </section>
 
-        {/* ZIGGY ACADEMY — PHYSICAL TRAINING */}
+        {/* ZIGGY HUB BRAND STORY */}
 
-        <section className="academy-section" id="academy">
-
-          <span className="hero-label">
-            THE LEARNING DIVISION
-          </span>
-
-          <h2 className="section-heading">
-            ZIGGY ACADEMY
-          </h2>
-
-          <p className="section-description">
-            Learn practical sewing and streetwear garment production.
-            Develop your skills through hands-on training and turn
-            your creativity into something you can make.
+        <section className="brand-story">
+          <span className="hero-label">MORE THAN JUST CLOTHING</span>
+          <h2>THIS IS THE ZIGGY WAY.</h2>
+          <p>
+            ZIGGY HUB is where personal style meets creativity and
+            craftsmanship. We believe fashion is more than what you wear.
+            It is a way to express who you are, embrace your individuality
+            and bring your ideas to life.
           </p>
 
-          <div className="academy-courses">
-
-            <article className="academy-course">
-
-              <span className="course-duration">
-                12 WEEKS
-              </span>
-
-              <h3>3-MONTH PROGRAMME</h3>
-
-              <p>
-                Build your sewing foundation and learn to produce
-                four streetwear essentials.
-              </p>
-
-              <h4>WHAT YOU WILL LEARN</h4>
-
-              <ul>
-                <li>T-shirt construction</li>
-                <li>Hoodie construction</li>
-                <li>Cap construction</li>
-                <li>Trouser construction</li>
-              </ul>
-
-              <a
-                href={whatsappLink(
-                  'Hello ZIGGY ACADEMY! I am interested in the 3-month physical sewing programme. Please share the training details and fees.'
-                )}
-                className="primary-button"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ENQUIRE ON WHATSAPP
-              </a>
-
-            </article>
-
-            <article className="academy-course featured-course">
-
-              <span className="course-duration">
-                24 WEEKS
-              </span>
-
-              <h3>6-MONTH PROGRAMME</h3>
-
-              <p>
-                Develop wider garment-making skills and learn
-                to produce a complete streetwear collection.
-              </p>
-
-              <h4>WHAT YOU WILL LEARN</h4>
-
-              <ul>
-                <li>T-shirt construction</li>
-                <li>Cap construction</li>
-                <li>Hoodie construction</li>
-                <li>Trouser construction</li>
-                <li>Jacket construction</li>
-                <li>Jersey construction</li>
-              </ul>
-
-              <a
-                href={whatsappLink(
-                  'Hello ZIGGY ACADEMY! I am interested in the 6-month physical sewing programme. Please share the training details and fees.'
-                )}
-                className="primary-button"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ENQUIRE ON WHATSAPP
-              </a>
-
-            </article>
-
-          </div>
-
-          <div className="academy-location">
-
-            <h3>PHYSICAL TRAINING LOCATION</h3>
-
-            <p>
-              Atan, Ogun State, Nigeria
-            </p>
-
-            <p>
-              Contact us on WhatsApp for programme details,
-              availability and registration.
-            </p>
-
+          <div className="brand-values">
+            <div>
+              <h3>01 — STYLE</h3>
+              <p>Express yourself with confidence.</p>
+            </div>
+            <div>
+              <h3>02 — CREATIVITY</h3>
+              <p>Turn your ideas into wearable expression.</p>
+            </div>
+            <div>
+              <h3>03 — CRAFT</h3>
+              <p>Celebrate the art of making.</p>
+            </div>
           </div>
 
         </section>
 
-        {/* CUSTOMERS AND COMMUNITY */}
+        {/* ABOUT ZIGGY HUB */}
 
-        <section className="newsletter-section" id="newsletter">
+        <section className="about-section" id="about">
+          <span className="hero-label">GET TO KNOW US</span>
+          <h2>ABOUT ZIGGY HUB</h2>
+          <h3>CREATIVITY. IDENTITY. PURPOSE.</h3>
 
-          <span className="hero-label">
-            YOUR FREE GIFT FROM ZIGGY HUB
-          </span>
-
-          <h2 className="section-heading">
-            LEARN TO SEW. START CREATING.
-          </h2>
-
-          <p className="section-description">
-            Want to learn the basics of sewing? Join the ZIGGY HUB
-            community and get our free Beginner's Sewing Guide
-            delivered straight to your inbox.
+          <p>
+            Founded in 2024, ZIGGY HUB was born from a passion
+            for fashion, creativity and self-expression.
           </p>
 
-          <div className="guide-benefits">
-
-            <p>
-              YOUR FREE GUIDE COVERS:
-            </p>
-
-            <ul>
-              <li>Essential sewing tools</li>
-              <li>Different types of fabric</li>
-              <li>How to take body measurements</li>
-              <li>The basics of making a T-shirt</li>
-            </ul>
-
-          </div>
-      
-<div className="newsletter-form">
-  <form
-    method="POST"
-    action="https://db9cda45.sibforms.com/serve/MUIFAI_VVctHe2LHdVhdNSB6WkyaSvF36aHyJYqeIZFDIGeLIk0dxnQfNCFgJhIua8tX1X6hujad2Px1j5sA6UFL7KdNy3C4Rf6q_BjmUp6lfIODm-XJio90l-WwOjilSCDYg8NSXTeTjXJd3hH2qF6KEr_4lSJkLJtyA77gLkaBzKGb6Kvmsn-85Ez3ARCAgWdXquer5nf4oDV3Xg=="
-    className="ziggy-brevo-form"
-  >
-    <input
-      type="email"
-      name="EMAIL"
-      placeholder="Enter your email address"
-      autoComplete="email"
-      required
-    />
-
-    <button type="submit">
-      GET MY FREE GUIDE
-    </button>
-
-    <input
-      type="text"
-      name="email_address_check"
-      defaultValue=""
-      className="input--hidden"
-      tabIndex="-1"
-      autoComplete="off"
-    />
-
-    <input type="hidden" name="locale" value="en" />
-    <input type="hidden" name="html_type" value="simple" />
-  </form>
-</div>
-
-          <p className="newsletter-note">
-            No payment required. Just useful sewing knowledge
-            from ZIGGY HUB.
+          <p>
+            We are more than a clothing brand. We are a creative
+            space where personal style meets craftsmanship.
+            Through distinctive streetwear and practical fashion
+            education, we inspire people to express themselves,
+            explore their creativity and turn ideas into something
+            meaningful.
           </p>
 
-          <a
-            href={WHATSAPP_CHANNEL}
-            className="primary-button"
-            target="_blank"
-            rel="noreferrer"
-          >
-            JOIN OUR WHATSAPP CHANNEL
-          </a>
+          <p className="about-signature">
+            Wear your identity. Create without limits.
+            Be unapologetically you.
+          </p>
+        </section>
 
+        {/* ZIGGY ACADEMY PROMOTION */}
+
+        <section className="home-academy-promo" id="academy">
+          <span className="hero-label">THE CREATIVE SIDE OF ZIGGY</span>
+
+          <h2>TURN YOUR CREATIVITY INTO CRAFT.</h2>
+
+          <p>
+            Have a passion for fashion? Discover ZIGGY ACADEMY,
+            learn practical sewing skills and bring your own clothing
+            ideas to life.
+          </p>
+
+          <Link to="/academy" className="primary-button">
+            EXPLORE ZIGGY ACADEMY
+          </Link>
         </section>
 
       </main>

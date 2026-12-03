@@ -1,0 +1,341 @@
+.academy-page .academy-hero {
+  padding-bottom: 88px;
+}
+
+.academy-intro-section,
+.academy-curriculum-section,
+.academy-programmes-section,
+.academy-registration-section {
+  padding: 76px 7%;
+  text-align: center;
+}
+
+.academy-intro-section {
+  background: #E8DED0;
+}
+
+.academy-training-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 620px;
+  margin: 32px auto 0;
+  padding: 22px;
+  border: 1px solid #B6A18A;
+  color: #292622;
+}
+
+.academy-training-note strong,
+.academy-programme-topline,
+.academy-detail-card h3,
+.academy-garments h3 {
+  letter-spacing: 1.4px;
+  font-size: 12px;
+}
+
+.academy-learning-grid,
+.academy-programmes-grid,
+.academy-info-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 42px auto 0;
+  text-align: left;
+}
+
+.academy-detail-card,
+.academy-programme-card,
+.academy-info-card {
+  padding: 30px;
+  background: #F7F3EC;
+  border: 1px solid #DED4C7;
+}
+
+.academy-detail-card h3,
+.academy-info-card h2 {
+  color: #8C735B;
+}
+
+.academy-detail-card ul {
+  margin: 20px 0 0;
+  padding-left: 20px;
+  line-height: 1.85;
+}
+
+.academy-programmes-section {
+  background: #E8DED0;
+}
+
+.academy-programme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.academy-programme-topline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  color: #8C735B;
+}
+
+.academy-programme-card h3 {
+  margin: 8px 0 0;
+  font-size: 22px;
+}
+
+.academy-programme-price {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #292622;
+}
+
+.academy-muted {
+  margin: -12px 0 4px;
+  color: #716B63;
+  font-size: 13px;
+}
+
+.academy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  padding: 18px 0;
+  border-top: 1px solid #DED4C7;
+  border-bottom: 1px solid #DED4C7;
+}
+
+.academy-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.academy-facts strong {
+  color: #716B63;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.academy-facts span {
+  color: #292622;
+  font-size: 14px;
+}
+
+.academy-programme-note,
+.academy-registration-reminder {
+  color: #716B63;
+  line-height: 1.7;
+}
+
+.academy-garments {
+  width: 100%;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #DED4C7;
+}
+
+.academy-garments h3 {
+  margin-bottom: 14px;
+  color: #8C735B;
+}
+
+.academy-garments h3 span {
+  color: #716B63;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.academy-garments ol {
+  columns: 2;
+  column-gap: 32px;
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.academy-garments li {
+  break-inside: avoid;
+  padding-left: 4px;
+}
+
+.academy-info-section {
+  padding: 72px 7%;
+  max-width: 1260px;
+}
+
+.academy-info-card h2 {
+  margin: 12px 0;
+}
+
+.academy-info-card p {
+  line-height: 1.7;
+}
+
+.academy-registration-section {
+  background: #292622;
+  color: #F7F3EC;
+}
+
+.academy-registration-section .section-heading,
+.academy-registration-section .section-description,
+.academy-registration-section .academy-registration-reminder {
+  color: #F7F3EC;
+}
+
+.academy-registration-section .hero-label {
+  color: #B6A18A;
+}
+
+.academy-registration-section .primary-button {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.academy-footer-links {
+  margin-top: 28px;
+}
+
+.academy-footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .academy-intro-section,
+  .academy-curriculum-section,
+  .academy-programmes-section,
+  .academy-registration-section {
+    padding: 54px 6%;
+  }
+
+  .academy-learning-grid,
+  .academy-programmes-grid,
+  .academy-info-section {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .academy-detail-card,
+  .academy-programme-card,
+  .academy-info-card {
+    padding: 22px;
+  }
+
+  .academy-garments ol {
+    columns: 1;
+  }
+
+  .academy-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* FREE BEGINNER'S SEWING GUIDE */
+.academy-newsletter-section {
+  max-width: 850px;
+  margin: 70px auto;
+  padding: 55px 30px;
+  text-align: center;
+  background: #f5eee7;
+  border-radius: 12px;
+}
+
+.academy-newsletter-section h2 {
+  margin: 15px 0;
+  color: #25201d;
+}
+
+.academy-newsletter-section > p {
+  max-width: 650px;
+  margin: 15px auto;
+  line-height: 1.8;
+}
+
+.academy-newsletter-section h3 {
+  margin-top: 30px;
+}
+
+.academy-newsletter-section ul {
+  display: inline-block;
+  text-align: left;
+  line-height: 2;
+  margin: 15px auto 25px;
+}
+
+.academy-newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+.academy-newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #c9b9aa;
+  border-radius: 5px;
+}
+
+.academy-newsletter-form button {
+  padding: 15px 22px;
+  background: #25201d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.academy-newsletter-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.academy-newsletter-section > a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #25201d;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .academy-newsletter-form {
+    flex-direction: column;
+  }
+
+  .academy-newsletter-section {
+    padding: 35px 20px;
+  }
+}
+/* NEW ZIGGY ACADEMY TEACHER HERO */
+.academy-hero-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  background-color: #241A15;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.academy-hero-click-area {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .academy-hero-image {
+    aspect-ratio: 4 / 5;
+    background-size: contain;
+  }
+}
