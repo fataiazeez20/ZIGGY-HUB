@@ -1,13 +1,6 @@
 
 import "../App.css"
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import jacketTrouser from "../assets/products/jackettrouser2.jpeg"
-import casualShorts from "../assets/products/casualshort.jpg"
-import tankTop from "../assets/products/tanktop.jpg"
-import pinkSpeed from "../assets/products/speedpink.png"
-import greenJersey from "../assets/products/green-jersey.png"
-import ziggyCap from "../assets/products/cap.jpeg"
 
 // Shared ZIGGY HUB WhatsApp contact number.
 // International format: country code + phone number without the leading zero.
@@ -21,41 +14,6 @@ function whatsappLink(message = 'Hello ZIGGY HUB! I would like to make an enquir
 }
 
 function Home() {
-  const [email, setEmail] = useState('')
-  const [newsletterMessage, setNewsletterMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  async function handleNewsletterSubmit(event) {
-    event.preventDefault()
-    setIsSubmitting(true)
-    setNewsletterMessage('')
-
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Signup failed. Please try again.')
-      }
-
-      setNewsletterMessage(data.message)
-      setEmail('')
-    } catch (error) {
-      setNewsletterMessage(
-        error.message || 'Something went wrong. Please try again.'
-      )
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
   return (
     <div className="site-container">
 

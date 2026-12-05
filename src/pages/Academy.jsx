@@ -118,7 +118,7 @@ function GarmentList({ garments, title }) {
   )
 }
 
-function ProgrammeCard({ duration, level, fee, deposit, garments, programme, noRefund = false }) {
+function ProgrammeCard({ duration, level, fee, deposit, garments, programme }) {
   return (
     <article className="academy-programme-card">
       <div className="academy-programme-topline">
@@ -223,7 +223,7 @@ function Academy() {
           <h2 className="section-heading">TWO PATHS. ONE CRAFT.</h2>
           <div className="academy-programmes-grid">
             <ProgrammeCard duration={3} level="INTERMEDIATE LEVEL" fee={200000} deposit={100000} garments={threeMonthGarments} programme="3-month" />
-            <ProgrammeCard duration={6} level="BEGINNER FRIENDLY" fee={350000} deposit={175000} garments={sixMonthGarments} programme="6-month" noRefund />
+            <ProgrammeCard duration={6} level="BEGINNER FRIENDLY" fee={350000} deposit={175000} garments={sixMonthGarments} programme="6-month" />
           </div>
         </section>
          <section className="academy-newsletter-section">
