@@ -1,7 +1,6 @@
 import capAccessoriesImage from '../assets/products/cap.jpeg'
 import blackcroptopTopsImage from '../assets/products/blackcroptop.jpeg'
 import pinkcroptopTopsImage from '../assets/products/pinkcroptop.jpeg'
-import offwhitecroptopTopsImage from '../assets/products/offwhitecroptop.jpeg'
 import hoddieTopsImage from '../assets/products/hoddie.png'
 import whiteJerseyImage from '../assets/products/white-jersey.png'
 import greenJerseyImage from '../assets/products/green-jersey.png'
@@ -11,20 +10,19 @@ import blkjogBottomsImage from '../assets/products/blkjog.png'
 import BlkjoggersBottomsImage from '../assets/products/Blkjoggers.png'
 import SweatpantsBottomsImage from '../assets/products/Sweatpants.png'
 import casualshortBottomsImage from '../assets/products/casualshort.jpg'
-import pinksleevelessTopsImage from '../assets/products/pinksleeveless.jpeg'
-import sleveelessblueTopsImage from '../assets/products/sleveelessblue.png'
 import tanktopTopsImage from '../assets/products/tanktop.jpg'
 import whitesleevelessTopsImage from '../assets/products/whitesleeveless.jpeg'
 import tshirtTopsImage from '../assets/products/tshirt.jpeg'
 import speedblueTopsImage from '../assets/products/speedblue.png'
-import speedpinkTopsImage from '../assets/products/speedpink.png'
 import blacktshirtTopsImage from '../assets/products/blacktshirt.png'
 import croptracksuitTwoPieceSetsImage from '../assets/products/croptracksuit.jpeg'
 import crophoodieTwoPieceSetsImage from '../assets/products/crophoodie.jpeg'
-import jackettrouserTwoPieceSetsImage from '../assets/products/jackettrouser.png'
 import jackettrouser2TwoPieceSetsImage from '../assets/products/jackettrouser2.jpeg'
 import pinkstripeTwoPieceSetsImage from '../assets/products/pinkstripe.jpg'
-import tshirtjoggerTwoPieceSetsImage from '../assets/products/tshirtjogger.png'
+import PantBottomsImage from '../assets/products/Pant.png'
+import RebelShortsBottomsImage from '../assets/products/RebelShorts.png'
+import StripedShortsBottomsImage from '../assets/products/StripedShorts.png'
+import PortraitTShirtTopsImage from '../assets/products/Portrait-T-shirt.png'
 
 export const products = [
   {
@@ -54,16 +52,7 @@ export const products = [
     sizes: [],
   },
   {
-    id: 4,
-    name: 'Off White Crop Top',
-    category: 'Tops',
-    price: 4500,
-    image: offwhitecroptopTopsImage,
-    colour: '',
-    sizes: [],
-  },
-  {
-   id: 5,
+   id: 4,
    name: 'White Hoodie',
    category: 'Tops',
    price: 20000,
@@ -72,7 +61,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 6,
+   id: 5,
    name: 'Jersey',
    category: 'Jersey',
    price: 30000,
@@ -81,7 +70,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 7,
+   id: 6,
    name: 'Jersey',
    category: 'Jersey',
    price: 30000,
@@ -90,7 +79,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 8,
+   id: 7,
    name: 'Jersey',
    category: 'Jersey',
    price: 30000,
@@ -99,7 +88,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 9,
+   id: 8,
    name: 'Jersey',
    category: 'Jersey',
    price: 30000,
@@ -108,7 +97,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-    id: 10,
+    id: 9,
     name: 'Black & White Joggers',
     category: 'Bottoms',
     price: 18000,
@@ -116,7 +105,7 @@ export const products = [
     sizes: [],
   },
   {
-    id: 11,
+    id: 10,
     name: 'Black Joggers with white curved panel',
     category: 'Bottoms',
     price: 18000,
@@ -124,7 +113,7 @@ export const products = [
     sizes: [],
   },
   {
-    id: 12,
+    id: 11,
     name: 'Black & White Sweatpants',
     category: 'Bottoms',
     price: 15000,
@@ -132,15 +121,7 @@ export const products = [
     sizes: [],
   },
   {
-    id: 13,
-    name: 'Pink Sleeveless',
-    category: 'Tops',
-    price: 7500,
-    image: pinksleevelessTopsImage,
-    sizes: [],
-  },
-  {
-    id: 14,
+    id: 12,
     name: 'White Sleeveless',
     category: 'Tops',
     price: 8000,
@@ -148,7 +129,7 @@ export const products = [
     sizes: [],
   },
   {
-    id: 15,
+    id: 13,
     name: 'T-shirt',
     category: 'Tops',
     price: 15000,
@@ -158,7 +139,7 @@ export const products = [
     description: 'A signature ZIGGY streetwear T-shirt.',
   },
   {
-   id: 16,
+   id: 14,
    name: 'T-shirt',
    category: 'Tops',
    price: 5000,
@@ -167,7 +148,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 17,
+   id: 15,
    name: 'Raglan sleeve T-shirt',
    category: 'Tops',
    price: 13000,
@@ -175,16 +156,7 @@ export const products = [
    sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-   id: 18,
-   name: 'Raglan sleeve T-shirt',
-   category: 'Tops',
-   price: 13000,
-   image: speedpinkTopsImage,
-   colour: 'Check available colours',
-   sizes: ['S', 'M', 'L', 'XL'],
-  },
-  {
-  id: 19,
+  id: 16,
   name: 'White Geometric Print Elastic-Hem Cropped Jogger Set',
   category: 'Two-Piece Sets',
   price: 25000,
@@ -192,7 +164,7 @@ export const products = [
   sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-  id: 20,
+  id: 17,
   name: 'Crop hoodie and joggers ',
   category: 'Two-Piece Sets',
   price: 27000,
@@ -201,16 +173,7 @@ export const products = [
   sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-  id: 21,
-  name: 'Jacket and trouser',
-  category: 'Two-Piece Sets',
-  price: 35000,
-  image: jackettrouserTwoPieceSetsImage,
-  colour: 'Check available colours',
-  sizes: ['S', 'M', 'L', 'XL'],
-  },
-  {
-  id: 22,
+  id: 18,
   name: 'Jacket and trouser',
   category: 'Two-Piece Sets',
   price: 35000,
@@ -219,7 +182,7 @@ export const products = [
   sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-  id: 23,
+  id: 19,
   name: 'Pink Stripe Jogger Set',
   category: 'Two-Piece Sets',
   price: 25000,
@@ -227,24 +190,7 @@ export const products = [
   sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-  id: 24,
-  name: 'T-shirt and jogger',
-  category: 'Two-Piece Sets',
-  price: 28000,
-  image: tshirtjoggerTwoPieceSetsImage,
-  colour: 'Check available colours',
-  sizes: ['S', 'M', 'L', 'XL'],
-  },
-  {
-  id: 25,
-  name: 'Blue sleveeless',
-  category: 'Tops',
-  price: 7000,
-  image: sleveelessblueTopsImage,
-  sizes: [],
-  },
-  {
-  id: 26,
+  id: 20,
   name: 'Tank top',
   category: 'Tops',
   price: 10000,
@@ -253,7 +199,7 @@ export const products = [
   sizes: [],
   },
   {
-  id: 27,
+  id: 21,
   name: 'Men grey Stripe Short',
   category: 'Bottoms',
   price: 8000,
@@ -261,6 +207,42 @@ export const products = [
   colour: 'Check available colours',
   sizes: [],
   },
+  {
+  id: 22,
+  name: 'Black & Yellow Curved Stripe wide-leg Track Pants',
+  category: 'Bottoms',
+  price: 18000,
+  image: PantBottomsImage,
+  colour: 'Check available colours',
+  sizes: [],
+  },
+  {
+  id: 23,
+  name: 'Rebel Tartan Short',
+  category: 'Bottoms',
+  price: 10000,
+  image: RebelShortsBottomsImage,
+  colour: 'Check available colours',
+  sizes: [],
+  },
+  {
+  id: 24,
+  name: 'striped Casual Short',
+  category: 'Bottoms',
+  price: 8000,
+  image: StripedShortsBottomsImage,
+  colour: 'Check available colours',
+  sizes: [],
+  },
+  {
+  id: 25,
+  name: 'Visionary Portrait T-Shirt',
+  category: 'Tops',
+  price: 15000,
+  image: PortraitTShirtTopsImage,
+  colour: 'Check available colours',
+  sizes: [],
+  }
 ]
 
 export const categories = [

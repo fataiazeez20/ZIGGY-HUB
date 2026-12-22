@@ -1,15 +1,19 @@
 
 import "../App.css"
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom"
 
-// Shared ZIGGY HUB WhatsApp contact number.
-// International format: country code + phone number without the leading zero.
-const WHATSAPP_NUMBER = '2347010106610'
+// ZIGGY HUB contact details
+const WHATSAPP_NUMBER = "2347010106610"
 
 const WHATSAPP_CHANNEL =
-  'https://whatsapp.com/channel/0029VbCqy644yltRZlaozY07'
+  "https://whatsapp.com/channel/0029VbCqy644yltRZlaozY07"
 
-function whatsappLink(message = 'Hello ZIGGY HUB! I would like to make an enquiry.') {
+const LINKEDIN =
+  "https://www.linkedin.com/company/ziggy-hub/"
+
+function whatsappLink(
+  message = "Hello ZIGGY HUB! I would like to make an enquiry."
+) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
@@ -20,7 +24,6 @@ function Home() {
       {/* HEADER */}
 
       <header className="site-header">
-
         <a href="#home" className="brand-logo">
           ZIGGY <span>HUB.</span>
         </a>
@@ -28,7 +31,7 @@ function Home() {
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#home">Home</a>
           <Link to="/closet">Closet</Link>
-          <a href="#academy">Academy</a>
+          <Link to="/academy">Academy</Link>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -40,7 +43,6 @@ function Home() {
         >
           CONTACT US
         </a>
-
       </header>
 
       <main id="home">
@@ -48,106 +50,119 @@ function Home() {
         {/* HERO SECTION */}
 
         <section className="home-hero">
-
-          <span className="hero-label">
-            WELCOME TO ZIGGY HUB
-          </span>
-
-          <h1>
-            STYLE.
-            <br />
-            WITH PURPOSE.
-          </h1>
-
-          <p>
-            Fashion, creativity and craftsmanship.
-            Discover streetwear, bring your clothing ideas to life
-            and learn the art of garment making.
-          </p>
-
-          <Link to="/closet" className="primary-button">
-            EXPLORE THE CLOSET
-          </Link>
-
+        <span className="hero-label">WELCOME TO ZIGGY HUB</span>
+        <h1>
+        <span>BUILDING BUSINESSES.</span>
+        <span>CREATING OPPORTUNITIES.</span>
+        </h1>
+        <a href="#businesses" className="primary-button">EXPLORE OUR BUSINESSES</a>
         </section>
 
-        {/* ZIGGY HUB BRAND STORY */}
+        {/* BRAND STORY */}
 
         <section className="brand-story">
-          <span className="hero-label">MORE THAN JUST CLOTHING</span>
-          <h2>THIS IS THE ZIGGY WAY.</h2>
+          <span className="hero-label">WHO WE ARE</span>
+
+          <h2>MORE THAN A BUSINESS. A GROWING VISION.</h2>
+
           <p>
-            ZIGGY HUB is where personal style meets creativity and
-            craftsmanship. We believe fashion is more than what you wear.
-            It is a way to express who you are, embrace your individuality
-            and bring your ideas to life.
+            ZIGGY HUB is focused on building ventures,
+            developing ideas and creating opportunities.
+            We believe in the power of entrepreneurship,
+            creativity and practical skills to create value
+            and make a difference.
           </p>
 
           <div className="brand-values">
             <div>
-              <h3>01 — STYLE</h3>
-              <p>Express yourself with confidence.</p>
+              <h3>01 — ENTREPRENEURSHIP</h3>
+              <p>Building businesses with purpose and vision.</p>
             </div>
+
             <div>
-              <h3>02 — CREATIVITY</h3>
-              <p>Turn your ideas into wearable expression.</p>
+              <h3>02 — OPPORTUNITY</h3>
+              <p>Creating opportunities for growth and development.</p>
             </div>
+
             <div>
-              <h3>03 — CRAFT</h3>
-              <p>Celebrate the art of making.</p>
+              <h3>03 — CREATIVITY</h3>
+              <p>Turning ideas into meaningful ventures.</p>
             </div>
           </div>
-
         </section>
 
         {/* ABOUT ZIGGY HUB */}
 
         <section className="about-section" id="about">
           <span className="hero-label">GET TO KNOW US</span>
+
           <h2>ABOUT ZIGGY HUB</h2>
-          <h3>CREATIVITY. IDENTITY. PURPOSE.</h3>
+
+          <h3>BUILDING TODAY. GROWING FOR TOMORROW.</h3>
 
           <p>
-            Founded in 2024, ZIGGY HUB was born from a passion
-            for fashion, creativity and self-expression.
+            ZIGGY HUB is a growing business group with a
+            vision to build businesses and create opportunities
+            across different industries.
           </p>
 
           <p>
-            We are more than a clothing brand. We are a creative
-            space where personal style meets craftsmanship.
-            Through distinctive streetwear and practical fashion
-            education, we inspire people to express themselves,
-            explore their creativity and turn ideas into something
-            meaningful.
+            Our current ventures bring together streetwear
+            fashion and practical sewing education. Through
+            our businesses, we aim to encourage creativity,
+            develop useful skills and provide products and
+            services that create value.
           </p>
 
           <p className="about-signature">
-            Wear your identity. Create without limits.
-            Be unapologetically you.
+            Building businesses. Creating opportunities. Growing together.
           </p>
         </section>
 
-        {/* ZIGGY ACADEMY PROMOTION */}
+        {/* OUR BUSINESSES */}
 
-        <section className="home-academy-promo" id="academy">
-          <span className="hero-label">THE CREATIVE SIDE OF ZIGGY</span>
+        <section className="home-academy-promo" id="businesses">
+          <span className="hero-label">OUR CURRENT BUSINESSES</span>
 
-          <h2>TURN YOUR CREATIVITY INTO CRAFT.</h2>
+          <h2>CHOOSE YOUR ZIGGY EXPERIENCE.</h2>
 
           <p>
-            Have a passion for fashion? Discover ZIGGY ACADEMY,
-            learn practical sewing skills and bring your own clothing
-            ideas to life.
+            Explore our current businesses and discover
+            what each one has to offer.
           </p>
 
-          <Link to="/academy" className="primary-button">
-            EXPLORE ZIGGY ACADEMY
-          </Link>
+          <div className="brand-values">
+
+            <div>
+              <h3>ZIGGY CLOSET</h3>
+
+              <p>
+                Streetwear fashion, clothing and style.
+              </p>
+
+              <Link to="/closet" className="primary-button">
+                EXPLORE ZIGGY CLOSET
+              </Link>
+            </div>
+
+            <div>
+              <h3>ZIGGY ACADEMY</h3>
+
+              <p>
+                Practical sewing education and streetwear creation.
+              </p>
+
+              <Link to="/academy" className="primary-button">
+                EXPLORE ZIGGY ACADEMY
+              </Link>
+            </div>
+
+          </div>
         </section>
 
       </main>
 
-      {/* FOOTER */}
+      {/* CONTACT AND FOOTER */}
 
       <footer className="site-footer" id="contact">
 
@@ -156,12 +171,12 @@ function Home() {
         </div>
 
         <p>
-          Fashion. Creativity. Craftsmanship.
+          Building Businesses. Creating Opportunities.
         </p>
 
         <p>
-          Streetwear, custom garment making and practical sewing
-          education. All in one hub.
+          A growing business group developing ventures
+          across different industries.
         </p>
 
         <a
@@ -176,7 +191,7 @@ function Home() {
         <h3>CONNECT WITH US</h3>
 
         <p>
-          ZIGGY HUB:{' '}
+          ZIGGY HUB:{" "}
           <a
             href="https://x.com/ziggyhubng"
             target="_blank"
@@ -184,10 +199,18 @@ function Home() {
           >
             X (Twitter)
           </a>
+          {" | "}
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
         </p>
 
         <p>
-          ZIGGY CLOSET:{' '}
+          ZIGGY CLOSET:{" "}
           <a
             href="https://instagram.com/ziggyclosett"
             target="_blank"
@@ -198,7 +221,7 @@ function Home() {
         </p>
 
         <p>
-          ZIGGY ACADEMY:{' '}
+          ZIGGY ACADEMY:{" "}
           <a
             href="https://instagram.com/ziggyacademy"
             target="_blank"
@@ -206,7 +229,7 @@ function Home() {
           >
             Instagram
           </a>
-          {' | '}
+          {" | "}
           <a
             href="https://tiktok.com/@ziggyacademy"
             target="_blank"
